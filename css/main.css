@@ -1,66 +1,294 @@
-.navbar-container {
-    width: 100%;
+/* Base */
+:root {
+    --text: #262c2e;
+    --muted: #536063;
+    --line: #dce1df;
+    --link: #235680;
 }
-.navbar-nav {
-    margin: 0 auto;
-    font-size: 17px; 
-    font-style: italic;
+
+*, ::before, ::after {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 68px;
 }
 
 body {
-    font-family: Optima, Candara, Calibri, Arial, sans-serif;
-    /* for IE */
-    margin-top: 0px;
-    margin-bottom: 30px;
-    margin-left: auto;
-    margin-right: auto;
-    padding-left: 50px;
-    padding-right: 50px;
-    padding-top: 0px;
-    padding-bottom: 0px;
-    max-width: 960px;
+    margin: 0 0 30px;
+    color: var(--text);
+    font: 14px/1.5 Optima, Candara, Calibri, Arial, sans-serif;
 }
 
-#inner {
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+p {
+    margin: 0 0 10px;
+}
+
+.header-inner, .profile, .sections, .site-footer {
+    max-width: 1000px;
+    margin-inline: auto;
+    padding-inline: 50px;
+}
+
+/* Header */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: white;
+    border-bottom: 1px solid var(--line);
+}
+
+.header-inner, .site-nav {
     display: flex;
-    flex-wrap: wrap;
-    align-items: stretch; /* This ensures equal height */
-    gap: 20px;
+    align-items: center;
+    gap: 24px;
 }
 
-.profilePicture {
-    flex: 0 0 280px;
-    max-width: 100%;
-    display: flex;
-    align-items: center; /* Center image vertically */
+.header-inner {
+    justify-content: space-between;
+    min-height: 52px;
 }
 
-.profilePicture img {
+.site-name {
+    font: bold 17px Georgia, serif;
+}
+
+.site-nav a {
+    padding-block: 5px;
+    color: var(--muted);
+    font-size: 15px;
+    border-bottom: 2px solid transparent;
+}
+
+.site-nav a:hover, .site-nav a[aria-current] {
+    color: var(--text);
+}
+
+.site-nav a[aria-current] {
+    border-color: currentColor;
+}
+
+/* Profile: whole photo on the left, sized to about the height of the text on the right. */
+.profile {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 10px 28px;
+    padding-block: 36px 16px;
+}
+
+.portrait {
+    grid-row: span 2;
+    align-self: center;
     width: 100%;
     height: auto;
-    border-radius: 10px;
+    border-radius: 8px;
 }
 
-.content {
-    flex: 1;
-    min-width: 300px;
+.profile h1 {
+    margin: 0 0 8px;
+    font: bold 36px/1.2 Georgia, serif;
+    letter-spacing: -0.02em;
+}
+
+.appointment {
+    display: none;
+    margin-bottom: 8px;
+    color: var(--muted);
+    line-height: 1.45;
+}
+
+.contact {
+    display: grid;
+    justify-items: start;
+    gap: 4px;
+    font-style: normal;
+}
+
+.contact > a, .contact > span, .contact-links > a {
+    display: grid;
+    grid-template-columns: 1em 1fr;
+    align-items: baseline;
+    gap: 0.625em;
+    text-wrap: balance;
+}
+
+.contact-links {
     display: flex;
-    flex-direction: column;
-    justify-content: center; /* This centers the content vertically */
+    flex-wrap: wrap;
+    gap: 4px 1.5em;
 }
 
-/* Additional styling for the hr element */
-hr {
-    width: 100%; /* Ensures the hr takes the full width of the container */
-    border: 0.5px solid #ccc; /* Adds a border to make the hr visible */
-    margin: 0 0; /* Adds some space above and below the hr */
+.contact a {
+    color: var(--link);
 }
 
-@media (max-width: 768px) {
-    #inner {
-        flex-direction: column;
+.contact i {
+    color: var(--text);
+    text-align: center;
+}
+
+.contact a span {
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
+}
+
+.about {
+    border-top: 1px solid var(--line);
+    padding-top: 10px;
+}
+
+.about p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.about p + p {
+    margin-top: 1em;
+}
+
+/* Section headings; the "About" heading only shows on mobile. */
+.about h2, .sections h2 {
+    margin: 20px 0 4px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1.1;
+}
+
+.about h2 {
+    display: none;
+    margin-top: 0;
+}
+
+/* Sections: Education, Research, Experience, Awards */
+.sections {
+    text-align: justify;
+}
+
+/* Keep each block's margins inside it, so spacing between blocks stays as before. */
+.sections section, .site-footer {
+    display: flow-root;
+}
+
+.sections strong {
+    font-style: italic;
+}
+
+.sections a {
+    color: #666;
+}
+
+.sections a[href]:hover {
+    text-decoration: underline;
+}
+
+.sections strong a {
+    color: #337ab7;
+    text-decoration: underline;
+}
+
+.sections ul {
+    margin: 0 0 16px;
+    line-height: 2;
+}
+
+/* Footer */
+.site-footer {
+    text-align: center;
+}
+
+.site-footer::before {
+    content: "";
+    display: block;
+    margin-bottom: 4px;
+    border-top: 1px solid var(--line);
+}
+
+/* Narrower desktops: the text wraps more, so a slightly larger photo keeps the heights even. */
+@media (max-width: 960px) {
+    .profile {
+        grid-template-columns: 280px 1fr;
     }
-    .profilePicture {
-        margin: 0 auto;
+}
+
+/* Mobile */
+@media (max-width: 760px) {
+    html {
+        scroll-padding-top: 16px;
+    }
+
+    .header-inner, .profile, .sections, .site-footer {
+        padding-inline: 18px;
+    }
+
+    .site-header {
+        position: static;
+    }
+
+    .site-name {
+        display: none;
+    }
+
+    .site-nav {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        width: 100%;
+        gap: 0 8px;
+    }
+
+    .site-nav a {
+        line-height: 32px;
+        font-size: 14px;
+        text-align: center;
+    }
+
+    .profile {
+        grid-template-columns: min(40%, 150px) 1fr;
+        align-items: center;
+        gap: 32px 0;
+        padding-block: 24px 0;
+    }
+
+    .portrait {
+        grid-row: auto;
+        border-radius: 4px;
+    }
+
+    .profile-details {
+        padding-left: 16px;
+        overflow-wrap: anywhere;
+    }
+
+    .profile h1 {
+        font-size: 21px;
+        margin-bottom: 6px;
+    }
+
+    .appointment, .about h2 {
+        display: block;
+    }
+
+    .contact {
+        gap: 2px;
+        line-height: 1.4;
+    }
+
+    .about {
+        grid-column: 1 / -1;
+        padding: 0;
+        border: 0;
+    }
+
+    .sections {
+        text-align: left;
     }
 }
