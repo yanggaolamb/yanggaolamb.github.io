@@ -57,7 +57,8 @@ p {
 }
 
 .site-name {
-    font: bold 17px Georgia, serif;
+    font-size: 17px;
+    font-weight: bold;
 }
 
 .site-nav a {
@@ -93,8 +94,9 @@ p {
 
 .profile h1 {
     margin: 0 0 8px;
-    font: bold 36px/1.2 Georgia, serif;
-    letter-spacing: -0.02em;
+    font-size: 36px;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
 }
 
 .appointment {
