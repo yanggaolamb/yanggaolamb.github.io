@@ -3,7 +3,7 @@
     --text: #262c2e;
     --muted: #536063;
     --line: #dce1df;
-    --link: #235680;
+    --link: #262c2e;
 }
 
 *, ::before, ::after {
@@ -194,8 +194,13 @@ p {
 }
 
 .sections strong a {
-    color: #337ab7;
+    color: var(--text);
+}
+
+.sections strong a[href] {
     text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.15em;
 }
 
 .sections ul {
